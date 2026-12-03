@@ -3,142 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4338ca">
+<meta name="theme-color" content="#0a0a0f">
 <title>Boys and Girls Brigade 2026</title>
 <style>
+  :root{color-scheme:dark}
   *{box-sizing:border-box;-webkit-text-size-adjust:100%}
-  body{margin:0;padding:24px 16px;background:#f4f5f7;color:#111827;font-size:14px;line-height:1.5;
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0d0d13}
+  ::-webkit-scrollbar-thumb{background:#2a2a38;border-radius:6px}
+  ::-webkit-scrollbar-thumb:hover{background:#3a3a4c}
+  body{margin:0;padding:24px 16px;color:#e8e8ef;font-size:14px;line-height:1.5;
+       background:#0a0a0f;
+       background-image:radial-gradient(1100px 460px at 50% -12%, rgba(99,102,241,.16), transparent 72%);
+       background-attachment:fixed;
        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .app{max-width:1240px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden}
-  .hd{padding:18px 22px;border-bottom:1px solid #eef0f3;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-  .hd h1{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em}
-  .hd .sub{font-size:12px;color:#8b93a1;margin-top:3px}
-  .badge{font-size:11px;padding:4px 10px;border-radius:20px;background:#eef2ff;color:#4338ca;font-weight:600}
-  .nav{display:flex;gap:4px;padding:9px 14px;border-bottom:1px solid #eef0f3;background:#fbfbfc;flex-wrap:wrap}
-  .nav button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;color:#5b6473;cursor:pointer;font-family:inherit}
-  .nav button:hover{background:#f1f2f5;color:#111827}
-  .nav button.on{background:#4338ca;color:#fff}
+  .app{max-width:1240px;margin:0 auto;background:#101017;border:1px solid #22222e;border-radius:16px;overflow:hidden;
+       box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .hd{padding:18px 22px;border-bottom:1px solid #1c1c26;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .hd h1{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em;color:#f2f2f7}
+  .hd .sub{font-size:12px;color:#7c7c92;margin-top:3px}
+  .badge{font-size:11px;padding:4px 10px;border-radius:20px;background:rgba(129,140,248,.14);color:#a5b4fc;font-weight:600}
+  .nav{display:flex;gap:4px;padding:9px 14px;border-bottom:1px solid #1c1c26;background:#0d0d13;flex-wrap:wrap}
+  .nav button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;color:#9a9ab0;cursor:pointer;font-family:inherit;transition:background .15s,color .15s}
+  .nav button:hover{background:#1a1a24;color:#e8e8ef}
+  .nav button.on{background:#4f46e5;color:#fff}
   .main{padding:20px 22px 26px}
   .view{display:none}
   .view.on{display:block}
-  h2{font-size:13px;font-weight:600;margin:0 0 12px;color:#374151}
+  h2{font-size:13px;font-weight:600;margin:0 0 12px;color:#b9b9c9}
   .grid{display:grid;gap:12px}
   .g5{grid-template-columns:repeat(5,1fr)}
   .g3{grid-template-columns:repeat(3,1fr)}
-  .card{background:#fbfbfc;border:1px solid #eef0f3;border-radius:12px;padding:14px 16px}
-  .dashboard-card,.report-date-card{text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer}
-  .dashboard-card:hover,.report-date-card:hover{border-color:#c7d2fe;background:#f8f9ff}
-  .dashboard-card:focus-visible,.report-date-card:focus-visible{outline:2px solid #4338ca;outline-offset:2px}
-  .card .lbl{font-size:11px;color:#8b93a1;margin-bottom:5px;font-weight:600}
-  .card .val{font-size:24px;font-weight:600;color:#111827;letter-spacing:-.03em}
-  .card .val.gold{color:#b45309}
-  .card .val.blue{color:#4338ca}
-  .card .val.pink{color:#be185d}
-  .card .val.teal{color:#0f766e}
-  dialog{border:1px solid #e5e7eb;border-radius:12px;padding:20px;width:min(360px,calc(100% - 32px));box-shadow:0 20px 50px rgba(17,24,39,.2)}
-  dialog::backdrop{background:rgba(17,24,39,.4)}
-  label{display:block;font-size:11.5px;color:#5b6473;margin-bottom:5px;font-weight:600}
-  input,select{width:100%;padding:9px 11px;border:1px solid #dfe2e8;border-radius:9px;font-size:13px;font-family:inherit;background:#fff;color:#111827}
-  input:focus,select:focus{outline:0;border-color:#4338ca;box-shadow:0 0 0 3px rgba(67,56,202,.09)}
+  .card{background:#14141c;border:1px solid #20202c;border-radius:12px;padding:14px 16px}
+  .dashboard-card,.report-date-card{text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+  .dashboard-card:hover,.report-date-card:hover{border-color:#3d3d63;background:#171722}
+  .dashboard-card:focus-visible,.report-date-card:focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+  .card .lbl{font-size:11px;color:#7c7c92;margin-bottom:5px;font-weight:600}
+  .card .val{font-size:24px;font-weight:600;color:#f2f2f7;letter-spacing:-.03em}
+  .card .val.gold{color:#fbbf24}
+  .card .val.blue{color:#818cf8}
+  .card .val.pink{color:#f472b6}
+  .card .val.teal{color:#2dd4bf}
+  dialog{border:1px solid #2a2a38;border-radius:12px;padding:20px;width:min(360px,calc(100% - 32px));
+         background:#14141c;color:#e8e8ef;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  dialog::backdrop{background:rgba(0,0,0,.65)}
+  label{display:block;font-size:11.5px;color:#9a9ab0;margin-bottom:5px;font-weight:600}
+  input,select{width:100%;padding:9px 11px;border:1px solid #2a2a38;border-radius:9px;font-size:13px;font-family:inherit;
+               background:#0d0d14;color:#e8e8ef}
+  input::placeholder{color:#5c5c72}
+  input:focus,select:focus{outline:0;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.22)}
   .field{margin-bottom:13px}
-  .btn{border:0;background:#4338ca;color:#fff;padding:9px 17px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
-  .btn:hover{background:#3730a3}
-  .btn.sec{background:#f3f4f6;color:#374151;border:1px solid #e5e7eb}
-  .btn.sec:hover{background:#e9eaee}
-  .btn.dng{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
-  .btn.dng:hover{background:#fee2e2}
+  .btn{border:0;background:#4f46e5;color:#fff;padding:9px 17px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+  .btn:hover{background:#4338ca}
+  .btn.sec{background:#1b1b26;color:#d4d4e0;border:1px solid #2c2c3a}
+  .btn.sec:hover{background:#24242f}
+  .btn.dng{background:rgba(248,113,113,.12);color:#fca5a5;border:1px solid rgba(248,113,113,.3)}
+  .btn.dng:hover{background:rgba(248,113,113,.2)}
   .btn.sm{padding:5px 11px;font-size:12px;border-radius:7px}
+  .btn.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;flex:0 0 auto;border-radius:9px}
+  .btn.icon-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-  .rate-status{font-size:11px;color:#6b7280}
-  .rate-status.error{color:#b91c1c}
-  .seg{display:flex;gap:4px;background:#f3f4f6;padding:4px;border-radius:10px}
-  .seg button{border:0;background:transparent;padding:6px 14px;border-radius:7px;font-size:12.5px;font-weight:600;color:#5b6473;cursor:pointer;font-family:inherit}
-  .seg button.on{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-  .tbl-scroll{overflow-x:auto;border:1px solid #eef0f3;border-radius:12px}
+  .rate-status{font-size:11px;color:#7c7c92}
+  .rate-status.error{color:#f87171}
+  .seg{display:flex;gap:4px;background:#16161f;padding:4px;border-radius:10px}
+  .seg button{border:0;background:transparent;padding:6px 14px;border-radius:7px;font-size:12.5px;font-weight:600;color:#9a9ab0;cursor:pointer;font-family:inherit}
+  .seg button.on{background:#2c2c3a;color:#fff}
+  .tbl-scroll{overflow-x:auto;border:1px solid #20202c;border-radius:12px}
   table{width:100%;border-collapse:collapse;font-size:13px}
-  th{text-align:left;font-size:11px;color:#8b93a1;font-weight:600;padding:10px;border-bottom:1px solid #eef0f3;background:#fbfbfc;white-space:nowrap}
-  td{padding:6px 8px;border-bottom:1px solid #f5f6f8;vertical-align:middle}
+  th{text-align:left;font-size:11px;color:#7c7c92;font-weight:600;padding:10px;border-bottom:1px solid #20202c;background:#14141c;white-space:nowrap}
+  td{padding:6px 8px;border-bottom:1px solid #1b1b24;vertical-align:middle}
   tr:last-child td{border-bottom:0}
-  tbody tr:hover{background:#fcfcfd}
-  .muted{color:#8b93a1}
-  .panel{border:1px solid #eef0f3;border-radius:12px;padding:18px;margin-bottom:16px;background:#fbfbfc}
-  .empty{text-align:center;padding:28px 10px;color:#a3aab6;font-size:12.5px}
+  tbody tr:hover{background:#16161f}
+  .muted{color:#7c7c92}
+  .panel{border:1px solid #20202c;border-radius:12px;padding:18px;margin-bottom:16px;background:#14141c}
+  .empty{text-align:center;padding:28px 10px;color:#6b6b80;font-size:12.5px}
   .tag{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:600;margin-top:3px}
-  .tag.b{background:#eef2ff;color:#3730a3}
-  .tag.g{background:#fdf2f8;color:#9d174d}
-  .nm{font-weight:600;white-space:nowrap}
-  .cell{border:1px solid transparent;background:transparent;padding:6px 8px;border-radius:7px;font-size:12.5px;min-width:120px}
-  .cell:hover{border-color:#e5e7eb;background:#fff}
-  .cell:focus{border-color:#4338ca;background:#fff;outline:0}
+  .tag.b{background:rgba(129,140,248,.14);color:#a5b4fc}
+  .tag.g{background:rgba(244,114,182,.14);color:#f9a8d4}
+  .nm{font-weight:600;white-space:nowrap;color:#f2f2f7}
+  .cell{border:1px solid transparent;background:transparent;padding:6px 8px;border-radius:7px;font-size:12.5px;min-width:120px;color:#e8e8ef}
+  .cell:hover{border-color:#2a2a38;background:#0d0d14}
+  .cell:focus{border-color:#6366f1;background:#0d0d14;outline:0}
   .cell.lv{min-width:80px}
   .cell.ag{min-width:58px;width:58px;text-align:center}
-  .agepill{display:inline-block;min-width:34px;text-align:center;font-size:12.5px;font-weight:600;color:#0f766e;background:#f0fdfa;border-radius:7px;padding:4px 8px}
+  .agepill{display:inline-block;min-width:34px;text-align:center;font-size:12.5px;font-weight:600;color:#5eead4;background:rgba(45,212,191,.12);border-radius:7px;padding:4px 8px}
   .chartbox{position:relative;width:100%}
-  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#111827;color:#fff;padding:10px 18px;
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#e8e8ef;color:#0b0b0f;padding:10px 18px;
          border-radius:22px;font-size:12.5px;font-weight:500;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;
-         display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px)}
+         display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
   .toast.on{opacity:1;pointer-events:auto}
-  .toast-act{border:0;background:#fff;color:#111827;padding:4px 11px;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+  .toast-act{border:0;background:#0b0b0f;color:#e8e8ef;padding:4px 11px;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
   .sec-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap}
-  .tot-row td{font-weight:600;background:#fbfbfc}
+  .tot-row td{font-weight:600;background:#171720;color:#e8e8ef}
   .amt{width:100%;min-width:0;text-align:center;padding:6px 4px}
-  .hint{font-size:11.5px;color:#a3aab6;margin:-4px 0 12px}
+  .hint{font-size:11.5px;color:#6b6b80;margin:-4px 0 12px}
   .yt th,.yt td{padding:5px 4px;text-align:center;font-size:12px}
   .yt th.name,.yt td.name{text-align:left;padding-left:10px;white-space:nowrap;min-width:170px}
-  .yt input{border:1px solid transparent;background:transparent;padding:5px 3px;border-radius:6px;font-size:12px;text-align:center;width:66px}
-  .yt input:hover{border-color:#e5e7eb;background:#fff}
-  .yt input:focus{border-color:#4338ca;background:#fff;outline:0}
-  .yt .rowtotal{font-weight:600;color:#b45309;white-space:nowrap}
-  .yt .mtot{background:#fbfbfc;font-weight:600;font-size:11.5px}
+  .yt input{border:1px solid transparent;background:transparent;padding:5px 3px;border-radius:6px;font-size:12px;text-align:center;width:66px;color:#e8e8ef}
+  .yt input:hover{border-color:#2a2a38;background:#0d0d14}
+  .yt input:focus{border-color:#6366f1;background:#0d0d14;outline:0}
+  .yt .rowtotal{font-weight:600;color:#fbbf24;white-space:nowrap}
+  .yt .mtot{background:#171720;font-weight:600;font-size:11.5px}
   .wk th.wkcol,.wk td.wkcell{text-align:center;padding:4px}
   .wk th.wkcol{font-size:10.5px;line-height:1.25}
-  .wk th.wkcol b{display:block;font-size:11.5px;color:#374151}
-  .wk th.wkcol span{display:block;color:#a3aab6;font-weight:600;font-size:10px}
-  .wk th.name,.wk td.name{position:sticky;left:0;background:#fff;z-index:2;box-shadow:1px 0 0 #eef0f3;min-width:150px}
-  .wk thead th.name{background:#fbfbfc}
-  .wk .rowtotal{font-weight:600;color:#b45309;white-space:nowrap;text-align:right;padding-right:10px}
-  .wk .mtot{background:#fbfbfc;font-weight:600;font-size:11.5px;text-align:center}
+  .wk th.wkcol b{display:block;font-size:11.5px;color:#c4c4d4}
+  .wk th.wkcol span{display:block;color:#6b6b80;font-weight:600;font-size:10px}
+  .wk th.name,.wk td.name{position:sticky;left:0;background:#101017;z-index:2;box-shadow:1px 0 0 #20202c;min-width:150px}
+  .wk thead th.name{background:#14141c}
+  .wk .rowtotal{font-weight:600;color:#fbbf24;white-space:nowrap;text-align:right;padding-right:10px}
+  .wk .mtot{background:#171720;font-weight:600;font-size:11.5px;text-align:center}
   .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .rankcell{width:34px;color:#8b93a1;font-weight:600;white-space:nowrap}
-  .baddate{color:#b91c1c;font-weight:600;white-space:nowrap}
-  .baddate small{font-weight:600;font-size:10px;display:block;color:#b91c1c;opacity:.75}
-  .unit{font-size:11px;color:#8b93a1;font-weight:600;flex:0 0 auto}
-  .fxn{font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 10px;margin-bottom:8px}
+  .rankcell{width:34px;color:#7c7c92;font-weight:600;white-space:nowrap}
+  .baddate{color:#f87171;font-weight:600;white-space:nowrap}
+  .baddate small{font-weight:600;font-size:10px;display:block;color:#f87171;opacity:.75}
+  .fxn{font-size:11.5px;color:#fcd34d;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.28);border-radius:8px;padding:6px 10px;margin-bottom:8px}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  /* the replacement month/year pickers */
   .pickers{display:flex;gap:6px;flex-wrap:nowrap}
   .pickers select{width:auto;padding:8px 10px;font-size:12.5px}
   #printArea{display:none}
   #printArea table{width:100%;border-collapse:collapse;font-size:12px}
-  #printArea th,#printArea td{border:1px solid #ccc;padding:5px;text-align:left}
+  #printArea th,#printArea td{border:1px solid #999;padding:5px;text-align:left}
+  #printArea h3{font-size:13px;margin:18px 0 6px}
+  #printArea .stamp{font-size:11px;color:#666;margin-top:12px}
   html.auth-locked .app{display:none}
   .auth-screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}
   html.auth-locked .auth-screen{display:flex}
-  .auth-card{width:min(380px,100%);background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;box-shadow:0 12px 35px rgba(17,24,39,.1)}
-  .auth-card h1{margin:0 0 6px;font-size:20px}
-  .auth-card p{margin:0 0 18px;color:#5b6473;font-size:13px}
-  .auth-error{min-height:20px;margin:8px 0;color:#b91c1c;font-size:12px}
-  .auth-warning{margin-top:16px!important;font-size:11px!important}
+  .auth-card{width:min(380px,100%);background:#13131b;border:1px solid #262634;border-radius:16px;padding:24px;
+             box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(99,102,241,.06)}
+  .auth-card h1{margin:0 0 6px;font-size:20px;color:#f2f2f7}
+  .auth-card p{margin:0 0 18px;color:#9a9ab0;font-size:13px}
+  .auth-error{min-height:20px;margin:8px 0;color:#f87171;font-size:12px}
+  .auth-warning{margin-top:16px!important;font-size:11px!important;color:#6b6b80!important}
   .password-input-wrap{position:relative}
   .password-input-wrap input{padding-right:44px}
-  .password-toggle{position:absolute;top:50%;right:5px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:7px;background:transparent;color:#6b7280;cursor:pointer}
-  .password-toggle:hover{background:#f3f4f6;color:#111827}
-  .password-toggle:focus-visible{outline:2px solid #4338ca;outline-offset:1px}
+  .password-toggle{position:absolute;top:50%;right:5px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:7px;background:transparent;color:#8b8b9e;cursor:pointer}
+  .password-toggle:hover{background:#1c1c26;color:#e8e8ef}
+  .password-toggle:focus-visible{outline:2px solid #6366f1;outline-offset:1px}
   .password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .password-toggle[aria-pressed="true"] .eye-show,.password-toggle[aria-pressed="false"] .eye-hide{display:none}
   html.auth-locked #printArea,html.auth-locked .toast{display:none}
 
   @media print{
-    body{padding:0;background:#fff}
+    body{padding:0;background:#fff;color:#111827;background-image:none}
     .app,.toast{display:none}
-    #printArea{display:block}
+    #printArea{display:block;color:#111827}
+    #printArea th,#printArea td{border-color:#999}
   }
 
   @media(max-width:900px){.g5{grid-template-columns:repeat(3,1fr)}}
 
   @media(max-width:760px){
-    body{padding:0;background:#fff}
-    .app{border:0;border-radius:0;max-width:100%}
+    body{padding:0;background-image:none}
+    .app{border:0;border-radius:0;max-width:100%;box-shadow:none}
     .hd{padding:14px 16px}
     .hd h1{font-size:16px}
     .nav{padding:8px;gap:2px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -152,31 +168,32 @@
     .pickers select{font-size:14px;padding:10px}
     .btn{padding:10px 16px}
     .btn.sm{padding:7px 12px;font-size:12px}
+    .btn.icon-btn{width:38px;height:38px;padding:0}
 
     .tbl-scroll{overflow:visible;border:0;border-radius:0}
-    .tbl-scroll.keepscroll{overflow-x:auto;border:1px solid #eef0f3;border-radius:12px}
+    .tbl-scroll.keepscroll{overflow-x:auto;border:1px solid #20202c;border-radius:12px}
 
     .rt{display:block}
     .rt thead{display:none}
     .rt tbody{display:block}
-    .rt tr{display:block;border:1px solid #eef0f3;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
-    .rt tr:hover{background:#fff}
+    .rt tr{display:block;border:1px solid #20202c;border-radius:12px;padding:12px;margin-bottom:10px;background:#14141c}
+    .rt tr:hover{background:#14141c}
     .rt td{display:flex;align-items:center;gap:10px;border:0;padding:5px 0;width:100%}
-    .rt td::before{content:attr(data-l);flex:0 0 92px;font-size:11.5px;color:#8b93a1;font-weight:600}
-    .rt td.namecell{display:block;padding:0 0 9px;margin-bottom:7px;border-bottom:1px solid #f5f6f8}
+    .rt td::before{content:attr(data-l);flex:0 0 92px;font-size:11.5px;color:#7c7c92;font-weight:600}
+    .rt td.namecell{display:block;padding:0 0 9px;margin-bottom:7px;border-bottom:1px solid #1b1b24}
     .rt td.namecell::before{display:none}
     .rt td.namecell .nm{font-size:15px}
-    .rt td.rankcell{display:block;padding:0;margin-bottom:2px;color:#a3aab6;font-size:11px}
+    .rt td.rankcell{display:block;padding:0;margin-bottom:2px;color:#6b6b80;font-size:11px}
     .rt td.rankcell::before{display:none}
-    .rt td.actcell{display:flex;justify-content:flex-end;gap:8px;padding-top:11px;margin-top:4px;border-top:1px solid #f5f6f8}
+    .rt td.actcell{display:flex;justify-content:flex-end;gap:8px;padding-top:11px;margin-top:4px;border-top:1px solid #1b1b24}
     .rt td.actcell::before{display:none}
-    .rt .cell{flex:1;min-width:0;border-color:#eef0f3;background:#fbfbfc;font-size:16px;padding:8px 10px}
-    .rt tr.tot-row{background:#fbfbfc}
+    .rt .cell{flex:1;min-width:0;border-color:#20202c;background:#0d0d14;font-size:16px;padding:8px 10px}
+    .rt tr.tot-row{background:#171720}
     .rt tr.tot-row td{justify-content:space-between}
     .rt tr.tot-row td::before{display:none}
 
-    .yt th.name,.yt td.name{position:sticky;left:0;background:#fff;z-index:2;box-shadow:1px 0 0 #eef0f3;min-width:130px}
-    .yt thead th.name{background:#fbfbfc}
+    .yt th.name,.yt td.name{position:sticky;left:0;background:#101017;z-index:2;box-shadow:1px 0 0 #20202c;min-width:130px}
+    .yt thead th.name{background:#14141c}
     .yt input{width:56px;font-size:13px}
     .yt th,.yt td{padding:4px 2px}
 
@@ -209,7 +226,8 @@
     </div>
     <div class="auth-error" id="auth-error" role="alert"></div>
     <button class="btn" id="auth-submit" type="submit">Continue</button>
-    <p class="auth-warning">This browser-only passcode is not a firewall or strong security. Data remains readable in browser storage and the HTML file.</p>
+    <p class="auth-warning">Boys: Sure and steadfast</p>
+    <p class="auth-warning">Girls: Seek serve and follow christ.</p>
   </form>
 </section>
 
@@ -271,7 +289,7 @@
                    pattern="\d{1,2}-\d{1,2}-\d{4}" aria-describedby="f-dob-msg">
             <div class="hint" id="f-dob-msg" role="status" style="margin:5px 0 0"></div>
           </div>
-          <div class="field"><label for="f-age">Age (if D.O.B unknown)</label><input id="f-age" type="number" min="1" max="30" inputmode="numeric" placeholder="Years"></div>
+          <div class="field"><label for="f-age">Age (if D.O.B unknown)</label><input id="f-age" type="number" min="1" max="120" inputmode="numeric" placeholder="Years"></div>
           <div class="field"><label for="f-contact">Contact</label><input id="f-contact" placeholder="07xx xxx xxx" inputmode="tel"></div>
           <div class="field"><label for="f-school">School</label><input id="f-school" placeholder="School name"></div>
           <div class="field"><label for="f-level">Level / class</label><input id="f-level" placeholder="e.g. Grade 6"></div>
@@ -304,7 +322,6 @@
             <button data-m="month" aria-pressed="false">Monthly</button>
             <button data-m="year" aria-pressed="false">Yearly</button>
           </div>
-          <!-- month and year are now plain dropdowns, so a tap always opens a list -->
           <div class="pickers" id="o-month-wrap">
             <label class="sr-only" for="o-m">Offering month</label>
             <select id="o-m"></select>
@@ -340,7 +357,9 @@
     <div class="view" id="v-reports" role="tabpanel" aria-labelledby="tab-reports" tabindex="0">
       <div class="sec-hd">
         <h2 style="margin:0">Reports</h2>
-        <button class="btn sec sm" id="btn-print">Print register</button>
+        <button class="btn sec icon-btn" id="btn-print" type="button" aria-label="Print register" title="Print register">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="7" rx="1"></rect></svg>
+        </button>
       </div>
       <div id="r-fx"></div>
       <div class="grid g3" style="margin-bottom:18px">
@@ -426,6 +445,7 @@
   var AUTH_KEY = 'brigade_2026_auth';
   var AUTH_SESSION_KEY = 'brigade_2026_authenticated';
   var AUTH_ITERATIONS = 150000;
+  var DEFAULT_PASSCODE = 'brigade123';
   var MONTHS = ['01','02','03','04','05','06','07','08','09','10','11','12'];
   var MNAME = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -591,8 +611,6 @@
   };
   var byName = function(a, b){ return a.name.localeCompare(b.name); };
 
-  /* ---------- date helpers ---------- */
-
   function sundaysIn(y, m){
     var yy = Number(y), mm = Number(m);
     var out = [];
@@ -626,7 +644,7 @@
     var a = now.getFullYear() - d.getFullYear();
     var m = now.getMonth() - d.getMonth();
     if (m < 0 || (m === 0 && now.getDate() < d.getDate())) a--;
-    if (a < 0 || a > 30) return 0;
+    if (a < 0 || a > 120) return 0;
     return a;
   }
 
@@ -646,8 +664,6 @@
     return list;
   }
 
-  /* ---------- schema: id|YYYY-MM-DD ---------- */
-
   function migrateOfferings(){
     var moved = 0;
     Object.keys(db.offerings).forEach(function(k){
@@ -664,16 +680,25 @@
     return moved;
   }
 
+  /* Amounts of 10 and up snap to steps of 5. Anything below 10 is kept
+     exactly as it was, so a restore never drops a record. */
   function normalizeOfferings(src){
     var out = {};
     var changed = 0;
+    var kept = 0;
     Object.keys(src || {}).forEach(function(k){
       var raw = Number(src[k]) || 0;
-      var rounded = Math.round(raw / 5) * 5;
-      if (rounded >= 10){ out[k] = rounded; if (rounded !== raw) changed++; }
-      else changed++;
+      if (raw <= 0) return;
+      if (raw >= 10){
+        var rounded = Math.round(raw / 5) * 5;
+        if (rounded !== raw) changed++;
+        out[k] = rounded;
+      } else {
+        out[k] = raw;
+        kept++;
+      }
     });
-    return { offerings: out, changed: changed };
+    return { offerings: out, changed: changed, kept: kept };
   }
 
   var db = null;
@@ -696,6 +721,7 @@
   var offerMode = 'sundays';
   var reportMonth = thisMonth();
   var lastDeleted = null;
+  var lastEditEl = null;
 
   function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
   function cur(){ return db.settings.currency; }
@@ -746,8 +772,6 @@
     toastTimer = setTimeout(function(){ t.classList.remove('on'); }, actionLabel ? 7000 : 1800);
   }
 
-  /* ---------- month / year dropdowns ---------- */
-
   function fillPickers(){
     var yStart = thisYear() - 6;
     var yEnd = Math.max(thisYear() + 9, 2035);
@@ -775,15 +799,7 @@
     ySel.value = key.slice(0, 4);
   }
 
-  /* ---------- totals ---------- */
-
   function dayValue(id, date){ return Number(db.offerings[id + '|' + date] || 0); }
-
-  function dayTotal(date){
-    var s = 0;
-    for (var k in db.offerings) if (k.slice(-10) === date) s += Number(db.offerings[k] || 0);
-    return s;
-  }
 
   function monthTotal(m){
     var s = 0;
@@ -805,7 +821,6 @@
   }
 
   function memberMonthTotal(id, m){ return memberRange(id, m); }
-  function memberYearTotal(id, y){ return memberRange(id, y + '-'); }
 
   function genderTag(g){
     if (!g) return '';
@@ -905,8 +920,6 @@
     renderMembers();
   };
 
-  /* ---------- offering mode switch ---------- */
-
   function showMode(mode){
     offerMode = mode;
     document.querySelectorAll('#oseg button').forEach(function(b){
@@ -965,7 +978,7 @@
         : esc(s.dob || '—');
       var ageCell = (s.dob && dobOk)
         ? '<span class="agepill">' + (age || '—') + '</span>'
-        : '<input class="cell ag" type="number" min="1" max="30" inputmode="numeric" aria-label="Age for ' + esc(s.name) + '" data-id="' + s.id + '" data-f="age" value="' + esc(s.age) + '" placeholder="—">';
+        : '<input class="cell ag" type="number" min="1" max="120" inputmode="numeric" aria-label="Age for ' + esc(s.name) + '" data-id="' + s.id + '" data-f="age" value="' + esc(s.age) + '" placeholder="—">';
 
       return '<tr>' +
         '<td class="namecell"><div class="nm">' + esc(s.name) + '</div>' + genderTag(s.gender) + '</td>' +
@@ -988,6 +1001,14 @@
       inp.onchange = function(){
         var s = db.students.find(function(x){ return x.id === inp.dataset.id; });
         if (!s) return;
+        if (inp.dataset.f === 'age'){
+          var raw = inp.value.trim();
+          if (raw && (Number(raw) < 1 || Number(raw) > 120)){
+            toast('Age must be between 1 and 120');
+            renderMembers();
+            return;
+          }
+        }
         s[inp.dataset.f] = inp.value.trim();
         save();
         renderDash();
@@ -1059,8 +1080,8 @@
       return;
     }
     var typedAge = $('#f-age').value.trim();
-    if (typedAge && (Number(typedAge) < 1 || Number(typedAge) > 30)){
-      toast('Age must be between 1 and 30');
+    if (typedAge && (Number(typedAge) < 1 || Number(typedAge) > 120)){
+      toast('Age must be between 1 and 120');
       $('#f-age').focus();
       return;
     }
@@ -1091,8 +1112,6 @@
   };
 
   $('#f-search').oninput = renderMembers;
-
-  /* ---------- offerings ---------- */
 
   function currentMonthKey(){
     return ($('#o-my').value || String(thisYear())) + '-' + ($('#o-m').value || thisMonth().slice(5, 7));
@@ -1149,8 +1168,8 @@
 
     $('#tbl-sundays').innerHTML =
       fxNote() +
-      '<div style="padding:12px 14px;font-size:13px;background:#fbfbfc;border-bottom:1px solid #eef0f3"><b>' + mLabel(m) + '</b> &middot; ' +
-        suns.length + ' Sunday' + (suns.length === 1 ? '' : 's') + ' &middot; month total: <b style="color:#b45309">' + money(grand) + '</b></div>' +
+      '<div style="padding:12px 14px;font-size:13px;background:#14141c;border-bottom:1px solid #20202c"><b>' + mLabel(m) + '</b> &middot; ' +
+        suns.length + ' Sunday' + (suns.length === 1 ? '' : 's') + ' &middot; month total: <b style="color:#fbbf24">' + money(grand) + '</b></div>' +
       '<table class="wk"><caption class="sr-only">Sunday offerings for ' + mLabel(m) + '</caption>' +
       '<thead><tr><th class="name">Member</th>' + heads + '<th>Month</th></tr></thead>' +
       '<tbody>' + body + '</tbody>' +
@@ -1193,7 +1212,7 @@
 
     $('#tbl-month-summary').innerHTML =
       fxNote() +
-      '<div style="padding:12px 14px;font-size:13px;background:#fbfbfc;border-bottom:1px solid #eef0f3"><b>' + mLabel(m) + '</b> &middot; month total: <b style="color:#b45309">' + money(grand) + '</b></div>' +
+      '<div style="padding:12px 14px;font-size:13px;background:#14141c;border-bottom:1px solid #20202c"><b>' + mLabel(m) + '</b> &middot; month total: <b style="color:#fbbf24">' + money(grand) + '</b></div>' +
       '<table class="rt"><caption class="sr-only">Monthly offering totals for ' + mLabel(m) + '</caption>' +
       '<thead><tr><th>Member</th><th>Sundays given</th><th style="text-align:right">Month total</th></tr></thead><tbody>' +
       body +
@@ -1233,7 +1252,7 @@
 
     $('#tbl-year').innerHTML =
       fxNote() +
-      '<div style="padding:12px 14px;font-size:13px;background:#fbfbfc;border-bottom:1px solid #eef0f3"><b>' + y + '</b> &middot; year total: <b style="color:#b45309">' + money(grand) + '</b></div>' +
+      '<div style="padding:12px 14px;font-size:13px;background:#14141c;border-bottom:1px solid #20202c"><b>' + y + '</b> &middot; year total: <b style="color:#fbbf24">' + money(grand) + '</b></div>' +
       '<table class="yt"><caption class="sr-only">Offerings by month for ' + y + '</caption>' +
       '<thead><tr><th class="name">Member</th>' + MNAME.map(function(n){ return '<th>' + n + '</th>'; }).join('') +
       '<th>Total (' + displayCurrencyCode() + ')</th></tr></thead><tbody>' + body + '</tbody>' +
@@ -1245,8 +1264,6 @@
   $('#o-year').onchange = renderYearSummary;
   $('#o-search').oninput = renderOfferings;
 
-  /* ---------- reports ---------- */
-
   function renderReports(){
     var y = reportMonth.slice(0, 4);
     $('#r-fx').innerHTML = fxNote();
@@ -1256,15 +1273,15 @@
     $('#r-month-label').textContent = mLabel(reportMonth);
 
     var months = {};
-    var sundayCount = 0;
+    var sundays = new Set();
     for (var k in db.offerings){
       var d = k.split('|')[1] || '';
       if (d.slice(0, 4) !== y) continue;
       months[d.slice(0, 7)] = (months[d.slice(0, 7)] || 0) + Number(db.offerings[k] || 0);
-      sundayCount++;
+      sundays.add(d);
     }
     var keys = Object.keys(months).sort();
-    $('#r-months').textContent = sundayCount;
+    $('#r-months').textContent = sundays.size;
 
     $('#r-month-total').textContent = money(monthTotal(reportMonth));
 
@@ -1305,13 +1322,24 @@
     if (!ctx || typeof Chart === 'undefined') return;
     charts[id] = new Chart(ctx, {
       type: 'bar',
-      data: { labels: labels, datasets: [{ data: data, backgroundColor: '#4338ca', borderRadius: 6, maxBarThickness: 44 }] },
+      data: { labels: labels, datasets: [{ data: data, backgroundColor: '#818cf8', borderRadius: 6, maxBarThickness: 44 }] },
       options: {
         maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(c){ return money(c.parsed.y); } } } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1b1b26', borderColor: '#2c2c3a', borderWidth: 1,
+            titleColor: '#f2f2f7', bodyColor: '#e8e8ef',
+            callbacks: { label: function(c){ return money(c.parsed.y); } }
+          }
+        },
         scales: {
-          y: { beginAtZero: true, ticks: { font: { size: 10 }, callback: function(value){ return money(value); } }, grid: { color: '#f3f4f6' } },
-          x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+          y: {
+            beginAtZero: true,
+            ticks: { font: { size: 10 }, color: '#7c7c92', callback: function(value){ return money(value); } },
+            grid: { color: '#20202c' }
+          },
+          x: { ticks: { font: { size: 10 }, color: '#7c7c92' }, grid: { display: false } }
         }
       }
     });
@@ -1323,10 +1351,34 @@
       return '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.gender || '') + '</td><td>' + esc(s.dob || '') + '</td><td>' + (a || '') + '</td><td>' + esc(s.contact || '') + '</td><td>' + esc(s.school || '') + '</td><td>' + esc(s.location || '') + '</td></tr>';
     }).join('');
 
+    var m = reportMonth;
+    var suns = sundaysIn(m.slice(0, 4), m.slice(5, 7));
+    var colTotals = suns.map(function(){ return 0; });
+    var grand = 0;
+    var offRows = db.students.slice().sort(byName).map(function(s){
+      var rowTotal = 0;
+      var cells = suns.map(function(d, i){
+        var v = dayValue(s.id, d);
+        rowTotal += v;
+        colTotals[i] += v;
+        return '<td>' + (v || '') + '</td>';
+      }).join('');
+      grand += rowTotal;
+      return '<tr><td>' + esc(s.name) + '</td>' + cells + '<td>' + (rowTotal || '') + '</td></tr>';
+    }).join('');
+    var offHead = suns.map(function(d){ return '<th>' + shortDate(d) + '</th>'; }).join('');
+    var offFoot = colTotals.map(function(t){ return '<td>' + (t || '') + '</td>'; }).join('');
+
     $('#printArea').innerHTML =
       '<h2>' + esc(db.settings.org) + '</h2>' +
+      '<h3>Members</h3>' +
       '<table><thead><tr><th>Name</th><th>Gender</th><th>D.O.B</th><th>Age</th><th>Contact</th><th>School</th><th>Location</th></tr></thead><tbody>' +
-      rows + '</tbody></table>';
+      rows + '</tbody></table>' +
+      '<h3>Offerings — ' + mLabel(m) + ' (KSh)</h3>' +
+      '<table><thead><tr><th>Member</th>' + offHead + '<th>Total</th></tr></thead><tbody>' +
+      offRows +
+      '<tr><td><b>All members</b></td>' + offFoot + '<td><b>' + grand + '</b></td></tr></tbody></table>' +
+      '<p class="stamp">Printed ' + new Date().toLocaleDateString() + '</p>';
 
     window.print();
   };
@@ -1365,6 +1417,7 @@
         var bits = [];
         if (moved) bits.push(moved + ' monthly record' + (moved === 1 ? '' : 's') + ' moved to Sundays');
         if (norm.changed) bits.push(norm.changed + ' amount' + (norm.changed === 1 ? '' : 's') + ' rounded to steps of 5');
+        if (norm.kept) bits.push(norm.kept + ' amount' + (norm.kept === 1 ? '' : 's') + ' under 10 kept as entered');
         toast(bits.length ? 'Restored — ' + bits.join(', ') : 'Restored');
       } catch (x) { toast('Invalid backup'); }
     };
@@ -1403,10 +1456,17 @@
     if (el && el.focus) el.focus();
   }
 
+  /* Remember the last editable cell, so switching currency can commit a
+     half-typed entry before the table is redrawn. */
+  document.addEventListener('focusin', function(e){
+    var t = e.target;
+    if (t && t.dataset && (t.dataset.off || (t.dataset.f && t.dataset.id))) lastEditEl = t;
+  });
+
   $('#currency').onchange = function(){
-    var el = document.activeElement;
+    var el = lastEditEl;
     var key = fieldKey(el);
-    if (key && el.onchange) el.onchange();
+    if (el && document.body.contains(el) && el.onchange) el.onchange();
 
     db.settings.currency = $('#currency').value;
     save();
@@ -1425,13 +1485,16 @@
   $('#currency-retry').onclick = loadExchangeRates;
 
   function initUI(){
+    var keepMonth = ($('#o-my').value && $('#o-m').value) ? ($('#o-my').value + '-' + $('#o-m').value) : thisMonth();
+    var keepYear = $('#o-year').value || String(thisYear());
+
     $('#org').textContent = db.settings.org || 'Boys and Girls Brigade 2026';
     $('#f-org').value = db.settings.org || 'Boys and Girls Brigade 2026';
     $('#currency').value = db.settings.currency || 'KSh';
     fillPickers();
-    setPickers($('#o-m'), $('#o-my'), thisMonth());
+    setPickers($('#o-m'), $('#o-my'), keepMonth);
     setPickers($('#report-m'), $('#report-y'), reportMonth);
-    $('#o-year').value = thisYear();
+    $('#o-year').value = keepYear;
     showMode(offerMode);
     renderAll();
     if (currencyCode() !== 'KES') loadExchangeRates();
@@ -1547,7 +1610,6 @@
       return;
     }
 
-    var isSetup = !authRecord;
     $('#auth-description').textContent = 'Enter your passcode to open the register.';
     submit.textContent = 'Continue';
 
@@ -1557,6 +1619,23 @@
       changeError.textContent = 'Passcode protection requires a modern browser with Web Crypto support.';
       changeSubmit.disabled = true;
       return;
+    }
+
+    /* The built-in passcode is hashed into storage on first run, so the
+       screen is always a sign-in. Changing it in Backup overrides this. */
+    var authReady = Promise.resolve();
+    if (!authRecord){
+      var seedSalt = crypto.getRandomValues(new Uint8Array(16));
+      authReady = derivePasscode(DEFAULT_PASSCODE, seedSalt).then(function(hash){
+        authRecord = {
+          salt: bytesToHex(seedSalt),
+          hash: bytesToHex(hash),
+          iterations: AUTH_ITERATIONS
+        };
+        localStorage.setItem(AUTH_KEY, JSON.stringify(authRecord));
+      }).catch(function(){
+        error.textContent = 'Could not prepare the sign-in. Check browser storage and reload.';
+      });
     }
 
     changeForm.onsubmit = function(event){
@@ -1627,51 +1706,37 @@
         return;
       }
       submit.disabled = true;
-      if (isSetup){
-        var salt = crypto.getRandomValues(new Uint8Array(16));
-        derivePasscode(passcode.value, salt).then(function(hash){
-          authRecord = {
-            salt: bytesToHex(salt),
-            hash: bytesToHex(hash),
-            iterations: AUTH_ITERATIONS
-          };
-          localStorage.setItem(AUTH_KEY, JSON.stringify(authRecord));
-          unlock();
-        }).catch(function(){
-          error.textContent = 'Could not set the passcode. Check browser storage and try again.';
-          submit.disabled = false;
-        });
-        return;
-      }
 
-      if (!authRecord || typeof authRecord.salt !== 'string' || typeof authRecord.hash !== 'string' ||
-          !Number.isInteger(authRecord.iterations) || authRecord.iterations < 1){
-        error.textContent = 'Passcode settings are invalid. Clear this browser’s site data to set up again.';
-        submit.disabled = false;
-        return;
-      }
-      crypto.subtle.importKey('raw', new TextEncoder().encode(passcode.value), 'PBKDF2', false, ['deriveBits'])
-        .then(function(key){
-          return crypto.subtle.deriveBits({
-            name: 'PBKDF2',
-            salt: hexToBytes(authRecord.salt),
-            iterations: authRecord.iterations,
-            hash: 'SHA-256'
-          }, key, 256);
-        })
-        .then(function(bits){
-          if (bytesToHex(new Uint8Array(bits)) !== authRecord.hash){
-            error.textContent = 'Incorrect passcode.';
-            submit.disabled = false;
-            passcode.focus();
-            return;
-          }
-          unlock();
-        })
-        .catch(function(){
-          error.textContent = 'Could not verify the passcode. Check browser storage and try again.';
+      authReady.then(function(){
+        if (!authRecord || typeof authRecord.salt !== 'string' || typeof authRecord.hash !== 'string' ||
+            !Number.isInteger(authRecord.iterations) || authRecord.iterations < 1){
+          error.textContent = 'Passcode settings are invalid. Clear this browser’s site data to set up again.';
           submit.disabled = false;
-        });
+          return;
+        }
+        return crypto.subtle.importKey('raw', new TextEncoder().encode(passcode.value), 'PBKDF2', false, ['deriveBits'])
+          .then(function(key){
+            return crypto.subtle.deriveBits({
+              name: 'PBKDF2',
+              salt: hexToBytes(authRecord.salt),
+              iterations: authRecord.iterations,
+              hash: 'SHA-256'
+            }, key, 256);
+          })
+          .then(function(bits){
+            if (bytesToHex(new Uint8Array(bits)) !== authRecord.hash){
+              error.textContent = 'Incorrect passcode.';
+              submit.disabled = false;
+              passcode.focus();
+              return;
+            }
+            unlock();
+          })
+          .catch(function(){
+            error.textContent = 'Could not verify the passcode. Check browser storage and try again.';
+            submit.disabled = false;
+          });
+      });
     };
 
     if (hasAuthenticatedSession) unlock();
@@ -1689,6 +1754,21 @@
       initUI();
     }
   }
+
+  /* Another tab saved — pick its state up instead of overwriting it later. */
+  window.addEventListener('storage', function(e){
+    if (e.key !== KEY || !e.newValue) return;
+    try {
+      var d = JSON.parse(e.newValue);
+      if (!d || !d.students) return;
+      db = d;
+      if (!db.offerings) db.offerings = {};
+      if (!db.settings) db.settings = { currency: 'KSh', org: 'Boys and Girls Brigade 2026' };
+      db.students.forEach(function(s){ if (s.age === undefined) s.age = ''; });
+      initUI();
+      toast('Updated from another tab');
+    } catch (x) {}
+  });
 
   initAuth();
 })();
